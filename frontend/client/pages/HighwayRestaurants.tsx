@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../lib/constants';
 
 const HighwayRestaurants = () => {
   const [restaurants, setRestaurants] = useState<any[]>([]);
@@ -18,7 +19,7 @@ const HighwayRestaurants = () => {
       };
 
       // 🚀 THE FIX: Cast the response to 'any' so TypeScript stops complaining
-      const res = await axios.get('http://localhost:5000/api/restaurants/route', { params }) as any;
+      const res = await axios.get(`${API_BASE_URL}/api/restaurants/route`, { params }) as any;
       
       const fetched = res.data?.restaurants ?? res.data;
       

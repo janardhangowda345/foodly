@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X, Mail, Lock, User, Zap } from "lucide-react";
+import { API_BASE_URL } from "../../lib/constants";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -31,7 +32,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
     const body = isLogin ? { email, password } : { name, email, password };
 
     try {
-      const response = await fetch(`http://127.0.0.1:8000${endpoint}`, {
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),

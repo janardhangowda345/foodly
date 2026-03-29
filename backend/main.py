@@ -54,6 +54,17 @@ def init_db():
             message TEXT
         )
     ''')
+    c.execute('''
+        CREATE TABLE IF NOT EXISTS restaurants (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            cuisine TEXT,
+            lat REAL,
+            lng REAL,
+            rating TEXT,
+            location TEXT
+        )
+    ''')
     conn.commit()
     conn.close()
 

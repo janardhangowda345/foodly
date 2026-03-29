@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X, Star, MessageSquare, Send } from "lucide-react";
+import { API_BASE_URL } from "../../lib/constants";
 
 interface FeedbackModalProps {
   isOpen: boolean;
@@ -20,7 +21,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
     
     setLoading(true);
     try {
-      const response = await fetch("http://127.0.0.1:8000/feedback", {
+      const response = await fetch(`${API_BASE_URL}/feedback`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ rating, message }),

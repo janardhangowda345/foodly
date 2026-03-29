@@ -1,4 +1,5 @@
 import { X, AlertCircle, Ban, PhoneCall, ArrowRight } from "lucide-react";
+import { API_BASE_URL } from "../../lib/constants";
 
 interface HelpModalProps {
   isOpen: boolean;
@@ -10,7 +11,7 @@ export default function HelpModal({ isOpen, onClose }: HelpModalProps) {
 
   const handleAction = async (action: string) => {
     try {
-      const response = await fetch("http://127.0.0.1:8000/help_action", {
+      const response = await fetch(`${API_BASE_URL}/help_action`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action }),

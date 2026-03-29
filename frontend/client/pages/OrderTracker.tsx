@@ -3,9 +3,10 @@ import axios from "axios";
 import { Clock, MapPin, ChefHat, Navigation, Zap, ArrowLeft, Utensils, Timer, AlertCircle, Info, CheckCircle2 } from "lucide-react";
 import { GoogleMap, LoadScript, Marker, DirectionsRenderer } from "@react-google-maps/api";
 import Header from "@/components/Header";
+import { API_BASE_URL } from "@/lib/constants";
 
 // --- CONFIG ---
-const API_URL = "http://localhost:5000"; 
+const API_URL = API_BASE_URL; 
 const containerStyle = { width: "100%", height: "450px", borderRadius: "24px" };
 const defaultCenter = { lat: 12.9716, lng: 77.5946 };
 
